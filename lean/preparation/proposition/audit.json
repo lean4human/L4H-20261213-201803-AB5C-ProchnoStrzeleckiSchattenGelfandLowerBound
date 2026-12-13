@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequalities include source exponent one, target exponent two or infinity, index one, and equality at the upper index cutoff whenever that cutoff is an integer.",
+      "clause": "quantifiers-and-domain",
+      "conclusion": "The quantifiers yield a dimension-independent lower estimate with a multiplier allowed to depend on the two exponents.",
+      "definitions": "The exponent type encodes a finite real exponent or infinity. The lower-exponent predicate is an ordinary real comparison in the finite case and is true at infinity.",
+      "dependencies": "The real-valued comparison uses the natural order and index after coercion to the reals, so the manuscript and Lean use the same cutoff without rounding.",
+      "hypotheses": "The source exponent is strictly positive and at most one. The target exponent is at least two, and both the order and index are positive integers subject to the real-valued cutoff.",
+      "nonvacuity": "For every allowed cutoff, sufficiently large positive orders admit index one. Order one has no admissible index under either strict positive cutoff.",
+      "quantifiers": "A single absolute cutoff is chosen first. For each admissible pair of exponents one positive multiplier then works simultaneously for every admissible order and index.",
+      "scope_and_credit": "These are the exponents and indices in Prochno and Strzelecki’s Conjecture one point four, with the independently checked equivalent cutoff formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero singular values are included. At exponent one the result is the nuclear norm, and at exponent two it is the Hilbert–Schmidt norm.",
+      "clause": "finite-schatten-gauge",
+      "conclusion": "The gauge is unnormalized. Its finite sum agrees with the singular-value formula on page fourteen, with the indexing shifted to start at zero in Lean.",
+      "definitions": "The Euclidean linear map of a real square matrix supplies its singular values. The finite gauge sums the first order-many singular values to the exponent and takes the reciprocal power.",
+      "dependencies": "The Lean definition uses Mathlib’s Euclidean matrix operator, its linear-map singular values, and a finite sum of real powers.",
+      "hypotheses": "Real square matrices are indexed by two finite sets of equal size, and every finite exponent used by the target is strictly positive.",
+      "nonvacuity": "The real square matrix space exists at each positive order and contains zero as well as nonzero rank-one matrices.",
+      "quantifiers": "At each matrix order the same finite gauge applies to the finite source exponent and to any admissible finite target exponent.",
+      "scope_and_credit": "The definition comes from subsection two point four of the original preprint and supplies the gauges used by the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm is the largest singular value for a positive matrix order and gives zero on the zero operator.",
+      "clause": "infinite-schatten-gauge",
+      "conclusion": "The infinity branch has the operator norm prescribed on page fourteen and does not use a limiting finite exponent in Lean.",
+      "definitions": "The infinity constructor selects the matrix norm in the Euclidean operator norm scope opened by the target.",
+      "dependencies": "The Matrix Norms L2Operator scope selects Mathlib’s Euclidean operator norm for the same real matrices used in the finite branch.",
+      "hypotheses": "Infinity is an admissible target exponent. The source exponent is a positive finite real number throughout.",
+      "nonvacuity": "This is an actual case of the target quantifier, since the lower-bound predicate accepts the infinity constructor.",
+      "quantifiers": "At every positive matrix order the infinity case gives the gauge for every real matrix of that order.",
+      "scope_and_credit": "The target includes the infinity endpoint explicitly given by Prochno and Strzelecki in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the full matrix space is the only qualifying subspace. The condition on the inner ball includes its boundary.",
+      "clause": "gelfand-number",
+      "conclusion": "The inner supremum of the target gauge is the norm of the restricted identity. Its infimum is the Gelfand number defined on page three of the original source.",
+      "definitions": "The matrix space has real dimension equal to the square of its order. Subtracting the real dimension of the subspace gives its codimension within that space.",
+      "dependencies": "Lean uses real submodules, finite rank and real conditional infima and suprema. The nonempty bounded sets have the intended ordinary real extrema as infimum and supremum.",
+      "hypotheses": "The codimension is strictly less than the positive index and the inner matrices are precisely the elements of the subspace whose source gauge is at most one.",
+      "nonvacuity": "The full space qualifies and the zero matrix belongs to each restricted ball. Finite-dimensional norm comparison bounds the norms above, and zero bounds them below.",
+      "quantifiers": "For each fixed admissible order, index and exponent pair, take an infimum over qualifying real subspaces, with a supremum over the unit ball restricted to each such subspace.",
+      "scope_and_credit": "This is the Gelfand definition in the preprint. Conjecture one point five uses Kolmogorov numbers, which take distances to low-dimensional subspaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scale is one up to the matrix order, including equality, then decreases as the index increases. The scale exponent is one half at source exponent one.",
+      "clause": "lower-bound",
+      "conclusion": "Lean writes the proposed lower estimate with the positive multiple on the left of the less-than-or-equal sign. The original and both translations put the Gelfand number first and say it is at least this multiple.",
+      "definitions": "The minimum of one and the real ratio of order to index is raised to the reciprocal source exponent minus one half, with the multiplier outside that power.",
+      "dependencies": "The estimate uses real division and power, the infimum-supremum Gelfand definition and the positive multiplier introduced for the fixed exponent pair.",
+      "hypotheses": "All exponent restrictions and index restrictions of the frozen statement apply, making the ratio well defined and strictly positive.",
+      "nonvacuity": "The source exponent is at most one, so the scale exponent is positive. Together with the positive multiplier and ratio this makes the lower bound strictly positive.",
+      "quantifiers": "For each allowed pair of exponents the multiplier remains fixed while the matrix order and index vary over the full range.",
+      "scope_and_credit": "Conjecture one point four asks for this lower direction. The preprint proves matching bounds on the trace-class and Hilbert–Schmidt endpoint ranges, and a weaker lower rate away from them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the witness already allows the original index range, direct restriction suffices. The inclusive endpoint is covered by one of the two index ranges.",
+      "clause": "fixed-cutoff-equivalence",
+      "conclusion": "Proposition three point two at the trace-class endpoint gives a constant times the inverse square root of the order on the original index range. Rescaling the trace-class ball by the reciprocal of the gauge-comparison factor yields the coarse bound stated in the manuscript. On extra indices the proposed scale is at most that power of the order times a cutoff-dependent factor. Taking the smaller of the two resulting multipliers supplies the original estimate.",
+      "definitions": "The manuscript denotes the fixed source cutoff by c sub zero. The existential cutoff determines an initial interval of indices below the square of the order.",
+      "dependencies": "Subsection one point two fixes the source cutoff. Lemma two point five supplies the gauge comparison and Proposition three point two supplies the trace-class lower estimate at the same cutoff.",
+      "hypotheses": "If the witness restricts the indices more than the paper does, every extra positive index exceeds the witness fraction times the square of the matrix order and still satisfies the original cutoff.",
+      "nonvacuity": "Both cutoff constants are strictly inside the unit interval. The rescaling and cutoff factors are positive, so the minimum of the two multipliers is positive.",
+      "quantifiers": "A source estimate for the paper’s universal cutoff supplies a witness for the frozen existential cutoff. For the reverse implication use the frozen witness on its own index range.",
+      "scope_and_credit": "The cutoff argument preserves the full original question of Prochno and Strzelecki, including its index range and dimension-independent constants.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0709a040bc95e4bf2e2ab2e78231e740b9a34dccf38b3eff2a20491d65b15a0",
+  "repository": "lean4human/L4H-20261213-201803-AB5C-ProchnoStrzeleckiSchattenGelfandLowerBound",
+  "reviewer_operation": "site-review-dLARb9ags9sNnmr1-IVq4eoA132Mj4_31Vi-A1B_-O0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review checks the authors’ independent Gelfand conjecture against the frozen manuscript and Lean. The clauses cover the quantifier order, all exponent and index restrictions, both Schatten gauges, the Gelfand number, the direction and scale, and equivalence to the original fixed cutoff. The separate Kolmogorov conjecture has its own statement and record.",
+  "source_digest": "247c6b020da98f22e7c9886b32ef0171773aa592c9395fcb450cc84e6c81fbb4",
+  "target_id": "proposition"
+}

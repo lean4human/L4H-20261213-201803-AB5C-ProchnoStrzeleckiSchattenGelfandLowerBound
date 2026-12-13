@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cb06d07ffdd1abb527153df83034ebb05229ac4b22a9ee905c82bb4e32244029",
-      "source": {
-        "revision": "b7d7ce6edf2c64d64e84e2ebdbe5c6b65b72b2e3",
-        "path": "README.md",
-        "sha256": "247c6b020da98f22e7c9886b32ef0171773aa592c9395fcb450cc84e6c81fbb4",
-        "authors": [
-          "Joscha Prochno",
-          "Michał Strzelecki"
-        ],
-        "locator": "Page ten, subsection one point three, Conjecture one point four. 第十页，第一节第三小节，猜想一点四。",
-        "prior_credit": "Joscha Prochno and Michał Strzelecki conjectured the lower bound. Their paper includes a matching estimate at the trace-class and Hilbert–Schmidt endpoints.\nJoscha Prochno 和 Michał Strzelecki 提出了该下界。原文给出了迹类端点和 Hilbert–Schmidt 端点的匹配估计。"
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an absolute constant $0<c<1$ such that, for every pair of exponents $0<p\\le 1$ and $2\\le q\\le\\infty$, there is a constant $K_{p,q}>0$ depending only on $p$ and $q$ for which the identity embedding satisfies the following bound for every positive integer $N$ and every integer $1\\le n\\le (1-c)N^2$?\n\n$$\nc_n(S_p^N\\hookrightarrow S_q^N)\n\\ge K_{p,q}\\left(\\min\\left\\{1,\\frac{N}{n}\\right\\}\\right)^{1/p-1/2}.\n$$",
@@ -36,7 +23,44 @@
           "title": "Schatten 类嵌入的 Gelfand 数的 Prochno–Strzelecki 猜想",
           "value": "该下界将与这类 Schatten 嵌入在小余维数和中等余维数范围内已知的 Gelfand 数上界匹配。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both finite endpoint inequalities are inclusive and infinity is explicit. The unit ball is closed and the codimension restriction is strict. The valid index range can be empty at order one.",
+        "correspondence": {
+          "conclusion": "The Gelfand number is at least a positive multiple of the smaller of one and the ratio of the order to the index, raised to the reciprocal source exponent minus one half.",
+          "correspondence": "The Lean comparison reverses the written inequality sign when placing the lower estimate on the left. The existential cutoff and the source cutoff give equivalent estimates by the endpoint argument audited below.",
+          "definitions": "The matrix spaces have unnormalized Schatten gauges and use the Euclidean operator norm at infinity. The Gelfand number is the infimum of the restricted identity norms over subspaces of codimension strictly below the index.",
+          "hypotheses": "The source is a positive finite exponent at most one, the target exponent is at least two including infinity, and the positive index is at most the quadratic bound set by the absolute cutoff.",
+          "reviewer": "site-review-dLARb9ags9sNnmr1-IVq4eoA132Mj4_31Vi-A1B_-O0",
+          "scope": "The frozen target covers the complete Gelfand lower bound in Conjecture one point four. The original preprint separately asks for a Kolmogorov lower bound in Conjecture one point five.",
+          "source_statement": "Conjecture one point four of the March 2021 preprint by Joscha Prochno and Michał Strzelecki asks for a lower bound for Gelfand numbers of real Schatten class embeddings at small and intermediate codimensions."
+        },
+        "dependencies": "The Lean file imports Mathlib. The source uses the fixed cutoff described in subsection one point two, and the manuscript uses Lemma two point five and Proposition three point two to justify the equivalent choice of cutoff.",
+        "domains": "The order and Gelfand index are natural numbers, with positivity on both. The exponent of the source is real and the target exponent ranges over finite real numbers at least two and infinity.",
+        "evidence": {
+          "audit_sha256": "82574ea7295b0cb7cfcc3f63079fc6448dbae2ae1a591180271e8a579e5a949c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0709a040bc95e4bf2e2ab2e78231e740b9a34dccf38b3eff2a20491d65b15a0"
+        },
+        "nonvacuity": "Every admissible cutoff permits index one at sufficiently large order. The whole space and zero matrix witness nonemptiness of the two extrema and the conjectured scale is positive.",
+        "preparer": "site-publication-b7d7ce6edf2c64d64e84e2ebdbe5c6b65b72b2e3",
+        "reviewer": "site-review-dLARb9ags9sNnmr1-IVq4eoA132Mj4_31Vi-A1B_-O0",
+        "source_sha256": "247c6b020da98f22e7c9886b32ef0171773aa592c9395fcb450cc84e6c81fbb4",
+        "target_digest": "cb06d07ffdd1abb527153df83034ebb05229ac4b22a9ee905c82bb4e32244029"
+      },
+      "source": {
+        "authors": [
+          "Joscha Prochno",
+          "Michał Strzelecki"
+        ],
+        "locator": "Page ten, subsection one point three, Conjecture one point four. 第十页，第一节第三小节，猜想一点四。",
+        "path": "README.md",
+        "prior_credit": "Joscha Prochno and Michał Strzelecki conjectured the lower bound. Their paper includes a matching estimate at the trace-class and Hilbert–Schmidt endpoints.\nJoscha Prochno 和 Michał Strzelecki 提出了该下界。原文给出了迹类端点和 Hilbert–Schmidt 端点的匹配估计。",
+        "revision": "b7d7ce6edf2c64d64e84e2ebdbe5c6b65b72b2e3",
+        "sha256": "247c6b020da98f22e7c9886b32ef0171773aa592c9395fcb450cc84e6c81fbb4"
+      },
+      "state": "ready",
+      "target_digest": "cb06d07ffdd1abb527153df83034ebb05229ac4b22a9ee905c82bb4e32244029"
     }
   }
 }
