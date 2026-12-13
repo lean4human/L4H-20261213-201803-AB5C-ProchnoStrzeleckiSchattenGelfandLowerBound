@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-201803-AB5C-ProchnoStrzeleckiSchattenGelfandLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cb06d07ffdd1abb527153df83034ebb05229ac4b22a9ee905c82bb4e32244029",
+      "source": {
+        "revision": "b7d7ce6edf2c64d64e84e2ebdbe5c6b65b72b2e3",
+        "path": "README.md",
+        "sha256": "247c6b020da98f22e7c9886b32ef0171773aa592c9395fcb450cc84e6c81fbb4",
+        "authors": [
+          "Joscha Prochno",
+          "Michał Strzelecki"
+        ],
+        "locator": "Page ten, subsection one point three, Conjecture one point four. 第十页，第一节第三小节，猜想一点四。",
+        "prior_credit": "Joscha Prochno and Michał Strzelecki conjectured the lower bound. Their paper includes a matching estimate at the trace-class and Hilbert–Schmidt endpoints.\nJoscha Prochno 和 Michał Strzelecki 提出了该下界。原文给出了迹类端点和 Hilbert–Schmidt 端点的匹配估计。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute constant $0<c<1$ such that, for every pair of exponents $0<p\\le 1$ and $2\\le q\\le\\infty$, there is a constant $K_{p,q}>0$ depending only on $p$ and $q$ for which the identity embedding satisfies the following bound for every positive integer $N$ and every integer $1\\le n\\le (1-c)N^2$?\n\n$$\nc_n(S_p^N\\hookrightarrow S_q^N)\n\\ge K_{p,q}\\left(\\min\\left\\{1,\\frac{N}{n}\\right\\}\\right)^{1/p-1/2}.\n$$",
+          "title": "Prochno–Strzelecki Conjecture on Gelfand Numbers of Schatten Class Embeddings",
+          "value": "The lower bound would match the known upper estimate for Gelfand numbers in the small- and intermediate-codimension range of these Schatten embeddings."
+        },
+        "zh": {
+          "statement": "是否存在绝对常数 $0<c<1$，使得对每一组满足 $0<p\\le 1$ 和 $2\\le q\\le\\infty$ 的指数，都存在仅依赖于 $p,q$ 的常数 $K_{p,q}>0$，对每个正整数 $N$ 及每个满足 $1\\le n\\le(1-c)N^2$ 的整数 $n$，恒等嵌入都满足以下下界？\n\n$$\nc_n(S_p^N\\hookrightarrow S_q^N)\n\\ge K_{p,q}\\left(\\min\\left\\{1,\\frac{N}{n}\\right\\}\\right)^{1/p-1/2}.\n$$",
+          "title": "Schatten 类嵌入的 Gelfand 数的 Prochno–Strzelecki 猜想",
+          "value": "该下界将与这类 Schatten 嵌入在小余维数和中等余维数范围内已知的 Gelfand 数上界匹配。"
+        }
+      }
+    }
+  }
 }
